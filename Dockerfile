@@ -1,14 +1,14 @@
-# 1. Use a lightweight Python base image
 FROM python:3.9-slim
 
-# 2. Set the working directory inside the container
-WORKDIR /appl
+WORKDIR /app
 
-# 3. Copy our source code into the container
-COPY app.py .
+# Copy the dependency file first (for caching optimization!)
+COPY requirements.txt .
 
-# 4. Tell Docker we plan to use this port (informational)
-EXPOSE 8000
+# Install dependencies
+RUN pip install -r requirements.txt
 
-# 5. The command to run when the container starts
+# Copy the rest of the code
+COPY . .
+
 CMD ["python", "app.py"]
