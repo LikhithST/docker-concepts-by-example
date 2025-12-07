@@ -7,3 +7,9 @@ services:
       - .:/app             # Bind mount current dir to /app
     environment:
       - FLASK_DEBUG=1      # Set environment variable (optional but good practice)
+    # dependent on redis starting first
+    depends_on:
+      - redis
+
+  redis:                 # This name 'redis' becomes the hostname!
+    image: "redis:alpine" # Use the official lightweight image
