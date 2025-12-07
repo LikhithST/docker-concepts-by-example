@@ -1,15 +1,13 @@
 services:
-  web-app:                 # Name of your service
-    build: .               # Build the image from the Dockerfile in current dir
+  web-app:
+    build: .
+    image: my-flask-prod  # Explicitly name the image
     ports:
-      - "5000:5000"        # Map port 5000 (host) to 5000 (container)
-    volumes:
-      - .:/app             # Bind mount current dir to /app
-    environment:
-      - FLASK_DEBUG=1      # Set environment variable (optional but good practice)
-    # dependent on redis starting first
+      - "5000:5000"
     depends_on:
       - redis
+    environment:
+      - FLASK_DEBUG=0     # Turn off debug mode for production!
 
-  redis:                 # This name 'redis' becomes the hostname!
-    image: "redis:alpine" # Use the official lightweight image
+  redis:
+    image: "redis:alpine"
